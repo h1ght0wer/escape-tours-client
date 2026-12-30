@@ -11,6 +11,7 @@ on:
 env:
   EXPORT_NAME: escape-tours
   PROJECT_PATH: .
+  GODOT_VERSION: 4.2.2
 
 jobs:
   build-android:
