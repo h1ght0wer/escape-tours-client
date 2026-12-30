@@ -10,23 +10,33 @@ on:
 
 env:
   EXPORT_NAME: escape-tours
+  PROJECT_PATH: .
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  build-android:
+    name: Android APK
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.2.2
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Build APK with Godot
-        uses: godot-actions/export@v4
         with:
-          editor-version: 4.2.2.stable
-          project-path: .
-          target: android
-          export-path: build/android
-          use-gradle-android: true
+          lfs: true
+
+      - name: Setup
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mkdir -v -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Build APK
+        run: |
+          mkdir -v -p build/android
+          EXPORT_DIR="$(readlink -f build)"
+          godot --headless --verbose --export-debug "Android" "$EXPORT_DIR/android/$EXPORT_NAME-debug.apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
