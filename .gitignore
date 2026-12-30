@@ -1,0 +1,17 @@
+# Godot editor generated files
+*.import/
+.godot/
+project.godot.cfg
+
+# Godot build output
+bin/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~
+
+# Exported projects
+export_templates/

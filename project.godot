@@ -1,0 +1,26 @@
+[general]
+
+config/version="4.2.2.stable.official"
+config/use-custom-export-presets=yes
+
+[deployment]
+
+config/features=PackedStringArray("Android", "iOS", "Linux/X11", "macOS", "Windows Desktop")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/force_draw_enable_mode=1
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[autoload]
+
+ConfigManager="*res://autoload/ConfigManager.gd"
+DeviceManager="*res://autoload/DeviceManager.gd"
+LocalStore="*res://autoload/LocalStore.gd"
+NetworkManager="*res://autoload/NetworkManager.gd"
