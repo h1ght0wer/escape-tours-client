@@ -47,7 +47,7 @@ func _on_settings_changed(key: String, value: Variant) -> void:
 	if key == "server_url":
 		# Trigger reconnection if connected
 		if NetworkManager != null:
-			NetworkManager.disconnect()
+			NetworkManager.close_connection()
 			NetworkManager.server_url = value
 			# Reconnect logic would go here
 			pass

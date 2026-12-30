@@ -1,5 +1,4 @@
 ## Local Store — offline-first caching for stories and game data.
-class_name LocalStore
 extends Node
 
 const _STORIES_KEY := "stories_cache"

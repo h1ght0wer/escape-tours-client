@@ -1,5 +1,4 @@
 ## Device Manager — detects platform and capabilities.
-class_name DeviceManager
 extends Node
 
 

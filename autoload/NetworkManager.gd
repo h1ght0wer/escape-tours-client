@@ -1,5 +1,4 @@
 ## Network Manager — WebSocket and HTTP communication with the server.
-class_name NetworkManager
 extends Node
 
 const WS_URL_KEY := "server_url"

@@ -1,5 +1,4 @@
 ## Configuration Manager — persists user settings and server URL.
-class_name ConfigManager
 extends Node
 
 const _SETTINGS_PATH := "user://escape_tours_settings.cfg"
