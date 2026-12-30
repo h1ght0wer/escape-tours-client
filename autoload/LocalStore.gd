@@ -26,7 +26,7 @@ func _load_cache() -> void:
 	if file != null:
 		var content := file.get_as_text()
 		file.close()
-		var parsed := JSON.parse_string(content)
+		var parsed: Variant = JSON.parse_string(content)
 		if parsed is Dictionary:
 			stories = parsed.get("stories", [])
 			game_states = parsed.get("game_states", {})

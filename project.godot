@@ -1,7 +1,6 @@
 [general]
 
 config/version="4.2.2.stable.official"
-config/use-custom-export-presets=yes
 
 [deployment]
 

@@ -22,7 +22,7 @@ func _detect_device() -> void:
 	screen_width = viewport.get_visible_rect().size.x
 	screen_height = viewport.get_visible_rect().size.y
 	
-	if OS.is_unix_desktop() or OS.is_windows() or OS.is_macos():
+	if OS.is_unix_host() or OS.is_windows() or OS.is_macos():
 		device_type = DeviceType.DESKTOP
 		is_desktop = true
 		# Estimate if it might be a large tablet

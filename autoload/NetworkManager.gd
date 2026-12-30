@@ -277,7 +277,7 @@ func _on_http_stories_completed(result: int, status_code: int, headers: PackedSt
 			LocalStore.update_stories(response.get("stories", []))
 
 
-func disconnect() -> void:
+func close_connection() -> void:
 	if websocket != null and connected:
 		websocket.close()
 
