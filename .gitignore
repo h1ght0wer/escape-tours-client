@@ -1,6 +1,7 @@
 # Godot editor generated files
 *.import/
 .godot/
+!.godot/export_presets.cfg
 project.godot.cfg
 
 # Godot build output
