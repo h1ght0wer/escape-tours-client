@@ -25,10 +25,12 @@ jobs:
         with:
           lfs: true
 
-      - name: Setup export templates
+      - name: Setup export templates and SDK paths
         run: |
           mkdir -v -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p ~/.config/godot
+          cp /root/.config/godot/editor_settings-4.6.tres ~/.config/godot/editor_settings-4.6.tres
 
       - name: Build APK
         run: |

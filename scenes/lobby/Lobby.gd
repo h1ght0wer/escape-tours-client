@@ -1,5 +1,4 @@
 ## Lobby scene — create or join multiplayer lobbies.
-class_name Lobby
 extends Control
 
 # Signals
@@ -37,7 +36,7 @@ func _on_back_pressed() -> void:
 
 
 func _on_create_pressed() -> void:
-	var lobby_name := lobby_name_input.text.strip_edges()
+	var lobby_name: String = lobby_name_input.text.strip_edges()
 	if lobby_name.is_empty():
 		status_label.text = "Please enter a lobby name"
 		return
@@ -49,16 +48,16 @@ func _on_create_pressed() -> void:
 
 func _create_lobby(lobby_name: String) -> void:
 	# Create lobby via HTTP
-	var http_request := HTTPRequest.new()
+	var http_request: HTTPRequest = HTTPRequest.new()
 	add_child(http_request)
 	
-	var server_http := NetworkManager.server_url.replace("ws://", "http://").replace("wss://", "https://")
-	var join_url := server_http + "/api/lobbies"
-	var body := JSON.stringify({"name": lobby_name})
+	var server_http: String = NetworkManager.server_url.replace("ws://", "http://").replace("wss://", "https://")
+	var join_url: String = server_http + "/api/lobbies"
+	var body: String = JSON.stringify({"name": lobby_name})
 	
 	http_request.request_completed.connect(_on_lobby_created)
 	
-	var err := http_request.request(join_url, ["Content-Type: application/json"], HTTPClient.METHOD_POST, body)
+	var err: Error = http_request.request(join_url, ["Content-Type: application/json"], HTTPClient.METHOD_POST, body)
 	if err != OK:
 		status_label.text = "Failed to create lobby: %d" % err
 		http_request.queue_free()
@@ -74,7 +73,7 @@ func _on_lobby_created(result: int, status_code: int, headers: PackedStringArray
 		status_label.text = "Failed to create lobby: HTTP %d" % status_code
 		return
 	
-	var response := JSON.parse_string(body.get_string_from_utf8())
+	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if response == null:
 		status_label.text = "Invalid response"
 		return
@@ -84,7 +83,7 @@ func _on_lobby_created(result: int, status_code: int, headers: PackedStringArray
 
 
 func _on_join_pressed() -> void:
-	var lobby_code := join_input.text.strip_edges()
+	var lobby_code: String = join_input.text.strip_edges()
 	if lobby_code.is_empty():
 		status_label.text = "Please enter a lobby code"
 		return
@@ -95,17 +94,17 @@ func _on_join_pressed() -> void:
 
 
 func _join_lobby(lobby_code: String) -> void:
-	var http_request := HTTPRequest.new()
+	var http_request: HTTPRequest = HTTPRequest.new()
 	add_child(http_request)
 	
-	var server_http := NetworkManager.server_url.replace("ws://", "http://").replace("wss://", "https://")
-	var join_url := server_http + "/api/lobbies/join"
-	var nickname := ConfigManager.player_name if ConfigManager != null and not ConfigManager.player_name.is_empty() else "Player"
-	var body := JSON.stringify({"lobbyId": lobby_code, "nickname": nickname})
+	var server_http: String = NetworkManager.server_url.replace("ws://", "http://").replace("wss://", "https://")
+	var join_url: String = server_http + "/api/lobbies/join"
+	var nickname: String = ConfigManager.player_name if ConfigManager != null and not ConfigManager.player_name.is_empty() else "Player"
+	var body: String = JSON.stringify({"lobbyId": lobby_code, "nickname": nickname})
 	
 	http_request.request_completed.connect(_on_join_result)
 	
-	var err := http_request.request(join_url, ["Content-Type: application/json"], HTTPClient.METHOD_POST, body)
+	var err: Error = http_request.request(join_url, ["Content-Type: application/json"], HTTPClient.METHOD_POST, body)
 	if err != OK:
 		status_label.text = "Failed to join lobby: %d" % err
 		http_request.queue_free()
@@ -121,7 +120,7 @@ func _on_join_result(result: int, status_code: int, headers: PackedStringArray, 
 		status_label.text = "Failed to join lobby: HTTP %d" % status_code
 		return
 	
-	var response := JSON.parse_string(body.get_string_from_utf8())
+	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if response == null:
 		status_label.text = "Invalid response"
 		return
@@ -146,7 +145,7 @@ func _on_connection_error(error_msg: String) -> void:
 
 
 func _on_player_joined(player_data: Dictionary) -> void:
-	var player_name := player_data.get("nickname", "Unknown")
+	var player_name: String = player_data.get("nickname", "Unknown")
 	status_label.text = "%s has joined the lobby" % player_name
 
 

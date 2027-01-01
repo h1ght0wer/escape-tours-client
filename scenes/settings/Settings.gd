@@ -1,5 +1,4 @@
 ## Settings screen — configuration options.
-class_name Settings
 extends Control
 
 # Signals
@@ -33,8 +32,8 @@ func _on_back_pressed() -> void:
 
 func _on_save_pressed() -> void:
 	if ConfigManager != null:
-		var new_server_url := server_url_input.text.strip_edges()
-		var new_player_name := player_name_input.text.strip_edges()
+		var new_server_url: String = server_url_input.text.strip_edges()
+		var new_player_name: String = player_name_input.text.strip_edges()
 		
 		ConfigManager.set_server_url(new_server_url)
 		ConfigManager.set_player_name(new_player_name)

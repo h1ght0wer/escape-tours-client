@@ -1,5 +1,4 @@
 ## Home screen — main entry point with navigation to stories, lobby, and settings.
-class_name Home
 extends Control
 
 # Signals for navigation

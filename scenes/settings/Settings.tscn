@@ -152,3 +152,5 @@ anchor_right = 1.0
 anchor_bottom = 0.416667
 grow_horizontal = 2
 grow_vertical = 0
+
+[/gd_scene]

@@ -1,5 +1,4 @@
 ## Story detail — shows story info and navigation buttons.
-class_name StoryDetail
 extends Control
 
 
@@ -33,7 +32,7 @@ func set_story(story_id: String) -> void:
 	current_story_id = story_id
 	
 	if LocalStore != null:
-		var story := LocalStore.get_story(story_id)
+		var story: Dictionary = LocalStore.get_story(story_id)
 		if not story.is_empty():
 			_display_story(story)
 			return
@@ -46,7 +45,7 @@ func set_story(story_id: String) -> void:
 
 func _on_stories_fetched() -> void:
 	if LocalStore != null:
-		var story := LocalStore.get_story(current_story_id)
+		var story: Dictionary = LocalStore.get_story(current_story_id)
 		if not story.is_empty():
 			_display_story(story)
 

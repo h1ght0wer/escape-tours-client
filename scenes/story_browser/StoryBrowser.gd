@@ -1,5 +1,4 @@
 ## Story browser — lists all available stories.
-class_name StoryBrowser
 extends Control
 
 signal back_requested()
@@ -41,7 +40,7 @@ func _on_stories_fetched() -> void:
 
 func _display_stories(stories: Array) -> void:
 	for story in stories:
-		var card := preload("res://scenes/story_browser/StoryCard.tscn").instantiate()
+		var card: Control = preload("res://scenes/story_browser/StoryCard.tscn").instantiate()
 		card.set_story(story)
 		card.story_selected.connect(_on_story_selected)
 		story_list.add_child(card)

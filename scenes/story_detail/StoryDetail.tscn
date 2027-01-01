@@ -127,3 +127,5 @@ anchor_bottom = 0.511905
 grow_horizontal = 2
 grow_vertical = 2
 text = "Create Group"
+
+[/gd_scene]

@@ -3,6 +3,11 @@
 .godot/
 !.godot/export_presets.cfg
 project.godot.cfg
+*.uid
+
+# Godot build output
+bin/
+exports/
 
 # Godot build output
 bin/

@@ -1,7 +1,7 @@
 ## Configuration Manager — persists user settings and server URL.
 extends Node
 
-const _SETTINGS_PATH := "user://escape_tours_settings.cfg"
+const _SETTINGS_PATH: String = "user://escape_tours_settings.cfg"
 
 # Signals
 signal config_loaded()
@@ -20,8 +20,8 @@ func _ready() -> void:
 
 
 func load_config() -> void:
-	var config := ConfigFile.new()
-	var err := config.load(_SETTINGS_PATH)
+	var config: ConfigFile = ConfigFile.new()
+	var err: Error = config.load(_SETTINGS_PATH)
 	if err == OK:
 		server_url = config.get_value("connection", "server_url", "ws://localhost:3001")
 		player_name = config.get_value("player", "name", "")
@@ -32,11 +32,11 @@ func load_config() -> void:
 
 
 func save_config() -> void:
-	var config := ConfigFile.new()
+	var config: ConfigFile = ConfigFile.new()
 	config.set_value("connection", "server_url", server_url)
 	config.set_value("player", "name", player_name)
 	config.set_value("debug", "enabled", debug_mode)
-	var err := config.save(_SETTINGS_PATH)
+	var err: Error = config.save(_SETTINGS_PATH)
 	if err == OK:
 		config_saved.emit()
 		if debug_mode:

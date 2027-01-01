@@ -1,5 +1,4 @@
 ## Story card — displays a single story in the browser.
-class_name StoryCard
 extends MarginContainer
 
 signal story_selected(story_id: String)

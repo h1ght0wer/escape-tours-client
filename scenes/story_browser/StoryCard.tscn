@@ -83,3 +83,5 @@ anchor_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Players: 2-4"
+
+[/gd_scene]

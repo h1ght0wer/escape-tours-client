@@ -1,9 +1,9 @@
 ## Local Store — offline-first caching for stories and game data.
 extends Node
 
-const _STORIES_KEY := "stories_cache"
-const _GAME_STATES_KEY := "game_states_cache"
-const _CACHE_PATH := "user://local_store.json"
+const _STORIES_KEY: String = "stories_cache"
+const _GAME_STATES_KEY: String = "game_states_cache"
+const _CACHE_PATH: String = "user://local_store.json"
 
 
 # Signals
@@ -21,9 +21,9 @@ func _ready() -> void:
 
 
 func _load_cache() -> void:
-	var file := FileAccess.open(_CACHE_PATH, FileAccess.READ)
+	var file: FileAccess = FileAccess.open(_CACHE_PATH, FileAccess.READ)
 	if file != null:
-		var content := file.get_as_text()
+		var content: String = file.get_as_text()
 		file.close()
 		var parsed: Variant = JSON.parse_string(content)
 		if parsed is Dictionary:
@@ -35,12 +35,12 @@ func _load_cache() -> void:
 
 
 func _save_cache() -> void:
-	var data := {
+	var data: Dictionary = {
 		"stories": stories,
 		"game_states": game_states,
 	}
-	var json_str := JSON.stringify(data)
-	var file := FileAccess.open(_CACHE_PATH, FileAccess.WRITE)
+	var json_str: String = JSON.stringify(data)
+	var file: FileAccess = FileAccess.open(_CACHE_PATH, FileAccess.WRITE)
 	if file != null:
 		file.store_string(json_str)
 		file.close()
@@ -97,7 +97,7 @@ func clear_game_state(game_id: String) -> void:
 func clear_cache() -> void:
 	stories.clear()
 	game_states.clear()
-	var file := FileAccess.open(_CACHE_PATH, FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open(_CACHE_PATH, FileAccess.WRITE)
 	if file != null:
 		file.store_string("{}")
 		file.close()

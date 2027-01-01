@@ -1,5 +1,4 @@
 ## Game over screen — displays results and offers navigation options.
-class_name GameOver
 extends Control
 
 

@@ -1,10 +1,10 @@
 ## Network Manager — WebSocket and HTTP communication with the server.
 extends Node
 
-const WS_URL_KEY := "server_url"
+const WS_URL_KEY: String = "server_url"
 
 # WebSocket connection
-var websocket: WebSocketClient = null
+var websocket: Object
 var connected: bool = false
 var server_url: String = "ws://localhost:3001"
 var player_id: String = ""
@@ -16,7 +16,7 @@ var is_host: bool = false
 var current_lobby_id: String = ""
 
 # Queued messages for offline/queue-based communication
-var message_queue: Array = []
+var message_queue: Array[Dictionary] = []
 var is_online: bool = false
 
 # Auth token for WebSocket connection
@@ -40,7 +40,7 @@ var connection_state: ConnectionState = ConnectionState.DISCONNECTED
 
 
 func _ready() -> void:
-	websocket = WebSocketClient.new()
+	websocket = ClassDB.instantiate("WebSocketClient")
 	websocket.connect("connection_closed", _on_ws_closed)
 	websocket.connect("connection_error", _on_ws_error)
 	websocket.connect("connection_successful", _on_ws_connected)
@@ -63,16 +63,16 @@ func connect_as_player(lobby_id: String, nickname: String) -> void:
 	self.nickname = nickname
 	
 	# First, connect via HTTP to join the lobby and get auth token
-	var http_request := HTTPRequest.new()
+	var http_request: HTTPRequest = HTTPRequest.new()
 	add_child(http_request)
 	
-	var join_url := server_url.replace("ws://", "http://").replace("wss://", "https://") + "/api/lobbies/join"
-	var body := JSON.stringify({
+	var join_url: String = server_url.replace("ws://", "http://").replace("wss://", "https://") + "/api/lobbies/join"
+	var body: String = JSON.stringify({
 		"lobbyId": lobby_id,
 		"nickname": nickname,
 	})
 	
-	var headers := [
+	var headers: PackedStringArray = [
 		"Content-Type: application/json",
 	]
 	
@@ -80,7 +80,7 @@ func connect_as_player(lobby_id: String, nickname: String) -> void:
 	http_request.request_completed.connect(_on_http_join_completed)
 	
 	# Send join request
-	var err := http_request.request(join_url, headers, HTTPClient.METHOD_POST, body)
+	var err: Error = http_request.request(join_url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		connection_error.emit("Failed to connect to server: %d" % err)
 		http_request.queue_free()
@@ -97,7 +97,7 @@ func _on_http_join_completed(result: int, status_code: int, headers: PackedStrin
 		auth_failed.emit("Server returned error: %d" % status_code)
 		return
 	
-	var response := JSON.parse_string(body.get_string_from_utf8())
+	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if response == null:
 		auth_failed.emit("Invalid response from server")
 		return
@@ -116,9 +116,9 @@ func _on_http_join_completed(result: int, status_code: int, headers: PackedStrin
 func _connect_websocket() -> void:
 	connection_state = ConnectionState.CONNECTING
 	
-	var err := websocket.connect_to_url(server_url + "?token=" + auth_token)
-	if err != OK:
-		connection_error.emit("Failed to connect WebSocket: %d" % err)
+	var result: Error = websocket.connect_to_url(server_url + "?token=" + auth_token)
+	if result != OK:
+		connection_error.emit("Failed to connect WebSocket: %d" % result)
 		connection_state = ConnectionState.DISCONNECTED
 
 
@@ -129,7 +129,7 @@ func _on_ws_connected() -> void:
 	connected_to_server.emit()
 	
 	# Send auth message to bind connection to player
-	var auth_msg := {
+	var auth_msg: Dictionary = {
 		"type": "auth",
 		"token": auth_token,
 	}
@@ -149,11 +149,11 @@ func _on_ws_error() -> void:
 
 
 func _on_ws_packet() -> void:
-	var data := websocket.get_packet().get_string_from_utf8()
+	var data: String = websocket.get_packet().get_string_from_utf8()
 	var message: Dictionary = {}
-	var result := JSON.parse(data)
-	if result.error == OK:
-		message = result.result as Dictionary
+	var result: Variant = JSON.parse_string(data)
+	if result is Dictionary:
+		message = result as Dictionary
 	
 	if message.is_empty():
 		return
@@ -174,7 +174,6 @@ func _on_ws_packet() -> void:
 			pass
 	
 	server_message.emit(message)
-	server_message.emit(message)
 
 
 # --- Public API ---
@@ -190,7 +189,7 @@ func send_answer(answer: String) -> void:
 		})
 		return
 	
-	var msg := {
+	var msg: Dictionary = {
 		"type": "answer",
 		"answer": answer,
 		"lobbyId": lobby_id,
@@ -210,7 +209,7 @@ func send_hint_used() -> void:
 		})
 		return
 	
-	var msg := {
+	var msg: Dictionary = {
 		"type": "hint_used",
 		"lobbyId": lobby_id,
 		"playerId": player_id,
@@ -230,7 +229,7 @@ func record_completion(completed_at: float) -> void:
 		})
 		return
 	
-	var msg := {
+	var msg: Dictionary = {
 		"type": "completion",
 		"lobbyId": lobby_id,
 		"playerId": player_id,
@@ -241,16 +240,16 @@ func record_completion(completed_at: float) -> void:
 
 
 func fetch_stories() -> void:
-	var http_request := HTTPRequest.new()
+	var http_request: HTTPRequest = HTTPRequest.new()
 	add_child(http_request)
 	
-	var http_url := server_url.replace("ws://", "http://").replace("wss://", "https://") + "/api/stories"
+	var http_url: String = server_url.replace("ws://", "http://").replace("wss://", "https://") + "/api/stories"
 	
 	http_request.request_completed.connect(_on_http_stories_completed)
 	
-	var err := http_request.request(http_url)
-	if err != OK:
-		connection_error.emit("Failed to fetch stories: %d" % err)
+	var result: Error = http_request.request(http_url)
+	if result != OK:
+		connection_error.emit("Failed to fetch stories: %d" % result)
 		http_request.queue_free()
 
 
@@ -264,7 +263,7 @@ func _on_http_stories_completed(result: int, status_code: int, headers: PackedSt
 		connection_error.emit("Failed to fetch stories: HTTP %d" % status_code)
 		return
 	
-	var response := JSON.parse_string(body.get_string_from_utf8())
+	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if response == null:
 		connection_error.emit("Invalid stories response")
 		return

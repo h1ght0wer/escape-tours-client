@@ -1,5 +1,4 @@
 ## Game scene — main puzzle-solving gameplay.
-class_name Game
 extends Control
 
 # Signals
@@ -68,12 +67,12 @@ func _start_game() -> void:
 
 
 func _display_current_step() -> void:
-	var steps := story_data.get("steps", [])
+	var steps: Array = story_data.get("steps", [])
 	if current_step_index < len(steps):
-		var step := steps[current_step_index]
+		var step: Dictionary = steps[current_step_index]
 		step_label.text = step.get("title", "Step %d" % (current_step_index + 1))
 		# Update input panel based on puzzle type
-		var puzzle_type := step.get("puzzleType", "text")
+		var puzzle_type: String = step.get("puzzleType", "text")
 		_update_input_panel(puzzle_type)
 	else:
 		# Story complete
@@ -95,7 +94,7 @@ func _on_submit_pressed() -> void:
 	if not is_game_active:
 		return
 	
-	var answer := answer_input.text.strip_edges()
+	var answer: String = answer_input.text.strip_edges()
 	if answer.is_empty():
 		return
 	
@@ -107,12 +106,12 @@ func _on_answer_submitted(text: String) -> void:
 
 
 func _validate_answer(answer: String) -> void:
-	var steps := story_data.get("steps", [])
+	var steps: Array = story_data.get("steps", [])
 	if current_step_index >= len(steps):
 		return
 	
-	var step := steps[current_step_index]
-	var correct_answer := step.get("answer", "").to_lower()
+	var step: Dictionary = steps[current_step_index]
+	var correct_answer: String = step.get("answer", "").to_lower()
 	
 	if answer.to_lower() == correct_answer:
 		result_label.text = "Correct!"
@@ -129,10 +128,10 @@ func _on_hint_pressed() -> void:
 	if hint_used:
 		return
 	
-	var steps := story_data.get("steps", [])
+	var steps: Array = story_data.get("steps", [])
 	if current_step_index < len(steps):
-		var step := steps[current_step_index]
-		var hint := step.get("hint", "No hint available")
+		var step: Dictionary = steps[current_step_index]
+		var hint: String = step.get("hint", "No hint available")
 		result_label.text = "Hint: %s" % hint
 		result_label.add_theme_color_override("font_color", Color(1, 1, 0))
 		hint_used = true
@@ -144,7 +143,7 @@ func _on_hint_pressed() -> void:
 
 func _finish_game(won: bool) -> void:
 	is_game_active = false
-	var time_elapsed := Time.get_ticks_msec() / 1000.0 - game_start_time
+	var time_elapsed: float = Time.get_ticks_msec() / 1000.0 - game_start_time
 	
 	# Record completion on server
 	if NetworkManager != null:
@@ -164,7 +163,7 @@ func _on_game_state_changed(state: Dictionary) -> void:
 
 
 func _on_player_joined(player_data: Dictionary) -> void:
-	var name := player_data.get("nickname", "Unknown")
+	var name: String = player_data.get("nickname", "Unknown")
 	print("[Game] %s joined" % name)
 
 
