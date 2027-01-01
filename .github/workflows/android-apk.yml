@@ -25,6 +25,21 @@ jobs:
         with:
           lfs: true
 
+      - name: Setup export templates and Java SDK
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          cp -r /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          godot --headless --import --quit 2>/dev/null || true
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.tres << 'EOF'
+[gd_resource type="EditorSettings" format=3]
+
+[resource]
+data/export/android/android_sdk_path="/usr/local/android-sdk"
+data/export/android/android_ndk_path="/usr/local/android-ndk"
+data/export/android/java_sdk_path="/usr/local/openjdk-17"
+EOF
+
       - name: Build APK
         run: |
           mkdir -v -p build/android

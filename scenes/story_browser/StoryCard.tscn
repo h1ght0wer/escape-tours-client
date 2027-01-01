@@ -2,7 +2,7 @@
 
 ext_resource[1] = type="Script" path="res://scenes/story_browser/StoryCard.gd" id="1_storycard"
 
-[node name="StoryCard" type="MarginContainer" extras/loader_create_unreachable_resources="1"]
+[node name="StoryCard" type="MarginContainer"]
 layout_mode = 0
 anchors_preset = 0
 offset_left = 10.0

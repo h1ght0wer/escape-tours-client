@@ -2,7 +2,7 @@
 
 ext_resource[1] = type="Script" path="res://scenes/story_browser/StoryBrowser.gd" id="1_storybrowser"
 
-[node name="StoryBrowser" type="Control" extras/loader_create_unreachable_resources="1"]
+[node name="StoryBrowser" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
