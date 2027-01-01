@@ -1,21 +1,16 @@
-[general]
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
-config/version="4.2.2.stable.official"
+config_version=5
 
-[deployment]
+[application]
 
-config/features=PackedStringArray("Android", "iOS", "Linux/X11", "macOS", "Windows Desktop")
-
-[rendering]
-
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
-renderer/force_draw_enable_mode=1
-
-[display]
-
-window/size/viewport_width=1280
-window/size/viewport_height=720
+config/features=PackedStringArray("4.6")
 
 [autoload]
 
@@ -23,3 +18,24 @@ ConfigManager="*res://autoload/ConfigManager.gd"
 DeviceManager="*res://autoload/DeviceManager.gd"
 LocalStore="*res://autoload/LocalStore.gd"
 NetworkManager="*res://autoload/NetworkManager.gd"
+
+[deployment]
+
+config/features=PackedStringArray("Android", "iOS", "Linux/X11", "macOS", "Windows Desktop")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[general]
+
+config/version="4.2.2.stable.official"
+main_scene="res://scenes/home/Home.tscn"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+renderer/force_draw_enable_mode=1
